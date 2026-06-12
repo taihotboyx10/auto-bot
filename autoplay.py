@@ -76,18 +76,31 @@ def detect_map(board_img, all_maps, threshold=0.90):
 # ── Thực thi nước đi ───────────────────────────────────────────
 
 def execute_move(move, board_cfg):
-    """Kéo 1 nước: từ ô [row,col] theo direction"""
-    row, col = move["from"]
-    direction = move["direction"]
-    dx, dy = cfg.DIRECTION_DELTA[direction]
+    """Thực thi 1 action: kéo ô KC hoặc click thẻ chưởng"""
+    move_type = move.get("type", "drag")
 
-    src_x, src_y = cfg.get_cell_center(row, col, board_cfg)
-    dst_x = src_x + dx * board_cfg["cell_size"]
-    dst_y = src_y + dy * board_cfg["cell_size"]
+    if move_type == "card":
+        # カードをクリック（1タップのみ）
+        card_x = board_cfg.get("card_x", 0)
+        card_y = board_cfg.get("card_y", 0)
+        if card_x == 0 and card_y == 0:
+            print("  ⚠️ Chưa calibrate thẻ chưởng! Chạy lại calibration.py.")
+            return
+        pyautogui.moveTo(card_x, card_y, duration=0.1)
+        pyautogui.click()
+    else:
+        # ボードのセルからドラッグ
+        row, col = move["from"]
+        direction = move["direction"]
+        dx, dy = cfg.DIRECTION_DELTA[direction]
 
-    duration = board_cfg.get("drag_duration", 0.2)
-    pyautogui.moveTo(src_x, src_y, duration=0.1)
-    pyautogui.dragTo(dst_x, dst_y, duration=duration, button="left")
+        src_x, src_y = cfg.get_cell_center(row, col, board_cfg)
+        dst_x = src_x + dx * board_cfg["cell_size"]
+        dst_y = src_y + dy * board_cfg["cell_size"]
+
+        duration = board_cfg.get("drag_duration", 0.2)
+        pyautogui.moveTo(src_x, src_y, duration=0.1)
+        pyautogui.dragTo(dst_x, dst_y, duration=duration, button="left")
 
 def run_autoplay(map_data, board_cfg, status_cb=None, stop_flag=None):
     """Thực thi toàn bộ nước đi của map_data"""
@@ -99,7 +112,11 @@ def run_autoplay(map_data, board_cfg, status_cb=None, stop_flag=None):
             print("[Auto] Đã dừng.")
             break
 
-        desc = f"Nước {i+1}/{len(moves)}: [{move['from'][0]},{move['from'][1]}] → {move['direction']}"
+        move_type = move.get("type", "drag")
+        if move_type == "card":
+            desc = f"Nước {i+1}/{len(moves)}: 🃏 Dùng thẻ chưởng"
+        else:
+            desc = f"Nước {i+1}/{len(moves)}: [{move['from'][0]},{move['from'][1]}] → {move['direction']}"
         print(f"  {desc}")
         if status_cb:
             status_cb(desc)

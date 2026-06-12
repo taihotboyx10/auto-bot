@@ -9,6 +9,8 @@ DEFAULT_CONFIG = {
     "cell_size": 0,      # kích thước mỗi ô (pixel)
     "cols": 7,           # số cột (nhìn ảnh game ~7)
     "rows": 7,           # số hàng
+    "card_x": 0,         # pixel x trung tâm thẻ chưởng
+    "card_y": 0,         # pixel y trung tâm thẻ chưởng
     "drag_duration": 0.2,    # giây để kéo 1 nước
     "delay_between_moves": 5.0   # giây chờ sau khi bot kéo xong (= thời gian boss suy nghĩ và kéo ở s11 ≈ 4s)
 }

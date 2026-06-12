@@ -79,6 +79,9 @@ class RecorderApp:
         tk.Button(frame_bot, text="↩ Undo", command=self.undo_move,
                   bg="#555", fg="white", font=("Consolas", 10),
                   relief="flat", padx=8).pack(side="left", padx=4)
+        tk.Button(frame_bot, text="🃏 Dùng thẻ", command=self.record_card,
+                  bg="#6600aa", fg="white", font=("Consolas", 10, "bold"),
+                  relief="flat", padx=8).pack(side="left", padx=4)
         tk.Button(frame_bot, text="💾 Save Map", command=self.save_map,
                   bg="#0055aa", fg="white", font=("Consolas", 10, "bold"),
                   relief="flat", padx=10).pack(side="left", padx=4)
@@ -188,7 +191,7 @@ class RecorderApp:
         frame.pack(padx=20, pady=6)
 
         def choose(direction):
-            self.moves.append({"from": [row, col], "direction": direction})
+            self.moves.append({"type": "drag", "from": [row, col], "direction": direction})
             self.moves_listbox.insert("end", f"#{len(self.moves):>3}  [{row},{col}] → {direction}")
             self.moves_listbox.see("end")
             self.status_var.set(f"Đã ghi: [{row},{col}] → {direction}  |  Tổng: {len(self.moves)} nước")
@@ -210,6 +213,17 @@ class RecorderApp:
             self.moves.pop()
             self.moves_listbox.delete("end")
             self.status_var.set(f"Đã undo. Còn {len(self.moves)} nước.")
+
+    def record_card(self):
+        """Ghi 1 action dùng thẻ chưởng vào chuỗi nước đi"""
+        if not self.map_name or not self.screenshot:
+            self.status_var.set("⚠️ Nhấn 'Bắt đầu Record' trước!")
+            return
+        # カードを使うアクションをmoveリストに追加
+        self.moves.append({"type": "card"})
+        self.moves_listbox.insert("end", f"#{len(self.moves):>3}  🃏 Dùng thẻ chưởng")
+        self.moves_listbox.see("end")
+        self.status_var.set(f"Đã ghi: 🃏 Dùng thẻ  |  Tổng: {len(self.moves)} nước")
 
     def save_map(self):
         if not self.map_name:
