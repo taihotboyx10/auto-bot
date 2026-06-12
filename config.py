@@ -7,8 +7,8 @@ DEFAULT_CONFIG = {
     "board_x": 0,        # pixel x góc trên trái bàn cờ
     "board_y": 0,        # pixel y góc trên trái bàn cờ
     "cell_size": 0,      # kích thước mỗi ô (pixel)
-    "cols": 7,           # số cột (nhìn ảnh game ~7)
-    "rows": 7,           # số hàng
+    "cols": 8,           # số cột (nhìn ảnh game ~7)
+    "rows": 8,           # số hàng
     "card_x": 0,         # pixel x trung tâm thẻ chưởng
     "card_y": 0,         # pixel y trung tâm thẻ chưởng
     "drag_duration": 0.2,    # giây để kéo 1 nước
